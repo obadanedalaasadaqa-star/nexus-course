@@ -15,3 +15,6 @@ keywords: MOC, nexus, onboarding
 | [[2-1 Your tools and the terminal]] | [[2-1 Practice]] |
 | [[2-2 Your first server]] | [[2-2 Practice]] |
 | [[2-3 Git, and keeping secrets]] | [[2-3 Practice]] |
+| [[3-1 The parts, and who talks to whom]] | [[3-1 Practice]] |
+| [[3-2 One sale, step by step]] | [[3-2 Practice]] |
+| [[3-3 Data, states and where it runs]] | [[3-3 Practice]] |

@@ -1,0 +1,20 @@
+const express = require('express');
+
+function createApp() {
+  const app = express();
+  app.use(express.json({ limit: '50kb' }));
+
+  app.get('/api/health', (req, res) => res.json({ ok: true, name: 'mini-nexus' }));
+
+  // Nothing above answered, so the address is wrong.
+  app.use((req, res) => res.status(404).json({ error: 'Not found.' }));
+  // Any error thrown in a route ends here. The details stay in our log.
+  app.use((err, req, res, next) => {
+    if (err.status === 400) return res.status(400).json({ error: 'The request is not valid JSON.' });
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong.' });
+  });
+  return app;
+}
+
+module.exports = { createApp };
