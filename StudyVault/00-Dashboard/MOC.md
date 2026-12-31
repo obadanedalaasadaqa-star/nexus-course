@@ -36,3 +36,6 @@ keywords: MOC, nexus, onboarding
 | [[9-1 Who does the maths]] | [[9-1 Practice]] |
 | [[9-2 Tools let it ask us]] | [[9-2 Practice]] |
 | [[9-3 Check it, protect it, limit it]] | [[9-3 Practice]] |
+| [[10-1 A till in the browser]] | [[10-1 Practice]] |
+| [[10-2 Never trust the price, never sell twice]] | [[10-2 Practice]] |
+| [[10-3 Stock, rewards and refunds]] | [[10-3 Practice]] |
