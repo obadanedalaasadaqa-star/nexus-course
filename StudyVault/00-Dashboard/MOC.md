@@ -18,3 +18,6 @@ keywords: MOC, nexus, onboarding
 | [[3-1 The parts, and who talks to whom]] | [[3-1 Practice]] |
 | [[3-2 One sale, step by step]] | [[3-2 Practice]] |
 | [[3-3 Data, states and where it runs]] | [[3-3 Practice]] |
+| [[4-1 Routes how the server answers]] | [[4-1 Practice]] |
+| [[4-2 The database and SQL]] | [[4-2 Practice]] |
+| [[4-3 Never trust what comes in]] | [[4-3 Practice]] |
