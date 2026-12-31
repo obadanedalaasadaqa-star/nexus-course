@@ -40,8 +40,7 @@
         <span class="mono">${got} of ${all} steps done</span></div></section>
       ${chapters.map((c) => `<section class="card"><h2>${c.id}. ${esc(c.title)}</h2><ul class="lessons">${c.lessons.map((l) => `
         <li><a href="#/${l.id}"><span>${esc(l.title)}</span><span class="stamps" role="img" aria-label="${STEPS.filter(([s]) => isDone(l, s)).length} of ${STEPS.length} steps done">${STEPS.map(([s]) => `<i class="${isDone(l, s) ? 'on' : ''}"></i>`).join('')}</span></a></li>`).join('')}</ul></section>`).join('')}
-      <h2>Coming next</h2>
-      ${soon.map(([n, t, b]) => `<section class="card soon"><h3>${n}. ${esc(t)}</h3><p>You will build: ${esc(b)}</p></section>`).join('')}`;
+      ${soon.length ? '<h2>Coming next</h2>' : ''}${soon.map(([n, t, b]) => `<section class="card soon"><h3>${n}. ${esc(t)}</h3><p>You will build: ${esc(b)}</p></section>`).join('')}`;
   }
 
   // ── Lesson ──
@@ -91,7 +90,8 @@
   function read(l, box) {
     box.innerHTML = `${l.read.map((b) => (b.h ? `<h3>${b.h}</h3>` : '') + (b.p ? `<p>${b.p}</p>` : '')
       + (b.list ? `<ul>${b.list.map((x) => `<li>${x}</li>`).join('')}</ul>` : '')
-      + (b.code ? `<pre><small>${esc(b.file)}</small>${esc(b.code)}</pre><dl class="parts">${b.parts.map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${v}</dd>`).join('')}</dl>` : '')
+      + (b.code ? `<pre><small>${b.mini ? 'mini-nexus/' : ''}${esc(b.file)}</small>${esc(b.code)}</pre><dl class="parts">${b.parts.map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${v}</dd>`).join('')}</dl>` : '')
+      + (b.img ? `<a class="pic" href="img/${b.img}" target="_blank"><img loading="lazy" src="img/${b.img}" alt="${esc(b.alt)}"><small>Tap to open it large</small></a>` : '')
       + (b.warn ? `<div class="warn"><b>Careful.</b> ${b.warn}</div>` : '')).join('')}<button id="ok">I understand this</button>`;
     box.querySelector('#ok').onclick = () => finish(l, 'read');
   }
@@ -107,7 +107,7 @@
 
   function sort(g, game, msg, win) {
     let picked = null, left = g.cards.length;
-    const bins = [...g.bins, 'Nobody'];
+    const bins = g.cards.some((c) => c[1] === -1) ? [...g.bins, 'Nobody'] : g.bins;
     game.innerHTML = `<div class="chips"></div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${bins.map((b) => `<div><button>${b}</button></div>`).join('')}</div>`;
     const chips = game.querySelector('.chips');
     shuffle(g.cards).forEach((c) => {
@@ -120,9 +120,9 @@
     });
     game.querySelectorAll('.bins button').forEach((b, i) => {
       b.onclick = () => {
-        if (!picked) return say(msg, 'First tap a job.', false);
+        if (!picked) return say(msg, 'First tap a card.', false);
         const [c, chip] = picked, want = c[1] === -1 ? bins.length - 1 : c[1];
-        if (i !== want) return say(msg, 'Not quite. Think about who has that information.', false);
+        if (i !== want) return say(msg, g.wrong ?? 'Not quite. Try another place.', false);
         b.parentElement.append(el(`<small>${esc(c[0])}</small>`)); chip.remove(); picked = null; left--;
         if (left) say(msg, c[2], true); else win(`${c[2]} You sorted them all!`);
       };
@@ -181,7 +181,7 @@
       reply('Good bill', {}, 201);
       run('Good bill is saved once', () => { const d = db(); f(req({}), d); return [d.receipts.length === 1, d.receipts.length + ' saved']; });
       run('5.450 JD adds 5 points (10 to 15)', () => { const d = db(); f(req({}), d); return [d.users['NXS-1A2B3-C4D5E'].points === 15, d.users['NXS-1A2B3-C4D5E'].points + ' points']; });
-    } else for (const t of tests) run(fn + '(' + t.args.map(show).join(', ') + ') gives ' + show(t.want), () => { const r = f(...t.args); return [r === t.want, show(r)]; });
+    } else for (const t of tests) run(fn + '(' + t.args.map(show).join(', ') + ') gives ' + show(t.want), () => { const r = f(...t.args); return [show(r) === show(t.want), show(r)]; });
     postMessage({ out });
   };`;
 
@@ -200,6 +200,16 @@
     });
   }
 
+  // The same idea in the real project on the student's own computer.
+  function onComputer(l) {
+    const block = (label, text) => `<div class="cmd">${label ? `<small>${label}</small>` : ''}<pre>${esc(text)}</pre><button data-copy>Copy</button></div>`;
+    const step = l.chapter.step;
+    return `<section class="pc"><h2>Now on your computer</h2><p>${l.pc.intro}</p>
+      ${step ? `<p>Stuck? Compare with the finished step: <a href="mini-nexus/${step}.zip" download>download ${step}.zip</a> or <a href="https://github.com/obadanedalaasadaqa-star/nexus-course/tree/main/mini-nexus/${step}" target="_blank" rel="noopener">read it on GitHub</a>.</p>` : ''}
+      <ol>${l.pc.steps.map((s) => `<li><p>${s.t}</p>${s.hide ? '<details><summary>Show the solution (try first!)</summary>' : ''}${s.win ? block('macOS or Linux', s.cmd) + block('Windows (PowerShell)', s.win) : s.cmd ? block('', s.cmd) : ''}${s.hide ? '</details>' : ''}${s.see ? `<p class="see">You should see: ${s.see}</p>` : ''}${s.img ? `<img src="img/${s.img}" alt="A picture of what you should see" loading="lazy">` : ''}</li>`).join('')}</ol>
+      <label class="row"><input type="checkbox" id="pc"> It works on my computer</label></section>`;
+  }
+
   function build(l, box) {
     const b = l.build;
     box.innerHTML = `<h2>${esc(b.title)}</h2><p>${b.why}</p><p><b>Your task.</b> ${b.task}</p>
@@ -207,7 +217,10 @@
       <div class="row" style="margin-top:14px"><button class="go" id="run">Run my code</button><button id="reset">Start again</button></div>
       <div aria-live="polite" id="out"></div>
       <details><summary>Give me a hint</summary><p>${b.hint}</p></details>
-      <details><summary>Show a solution (try first!)</summary><pre>${esc(b.solution)}</pre></details>`;
+      <details><summary>Show a solution (try first!)</summary><pre>${esc(b.solution)}</pre></details>${l.pc ? onComputer(l) : ''}`;
+    box.querySelectorAll('[data-copy]').forEach((c) => { c.onclick = async () => { try { await navigator.clipboard.writeText(c.previousElementSibling.textContent); c.textContent = 'Copied'; } catch { c.textContent = 'Select the text to copy it'; } }; });
+    const pc = box.querySelector('#pc');
+    if (pc) { pc.checked = !!state.pc?.[l.id]; pc.onchange = () => { state.pc = { ...state.pc, [l.id]: pc.checked }; save(); }; }
     const ta = box.querySelector('textarea'), out = box.querySelector('#out'), run = box.querySelector('#run');
     ta.value = state.code[l.id] ?? b.starter;
     ta.oninput = () => { state.code[l.id] = ta.value; save(); };

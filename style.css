@@ -54,3 +54,8 @@ details{margin-top:14px}
 @media(max-width:600px){.parts{display:block}.parts dd{margin:2px 0 12px}}
 .caps{margin:14px 0;gap:8px}.caps button{padding:10px 14px}.caps [aria-pressed=true]{background:var(--ink);color:#fff}
 ::cue{background:rgba(36,38,73,.92);color:#fff;font-family:Instrument,Tahoma,Arial,sans-serif}
+
+/* pictures in Read, and the "on your computer" steps in Build */
+.pic{display:block;margin:0 0 18px;text-decoration:none}.pic img{width:100%;display:block;border:2px solid var(--ink);border-radius:14px;background:#fff}.pic small{color:var(--muted)}
+.pc{border-top:2px solid var(--ink);margin-top:26px;padding-top:22px}.pc ol{padding-left:22px}.pc li{margin-bottom:18px}.pc li img{max-width:100%;display:block;border:2px solid var(--ink);border-radius:14px}.pc input{width:22px;height:22px}
+.cmd{position:relative;margin-bottom:10px}.cmd pre{margin:0;padding-right:90px}.cmd small{color:var(--muted)}.cmd button{position:absolute;right:8px;bottom:8px;min-height:34px;padding:4px 12px;font-size:14px;color:var(--ink)}.see{color:var(--good);font-weight:500}
