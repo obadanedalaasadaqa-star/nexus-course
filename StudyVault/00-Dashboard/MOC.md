@@ -21,3 +21,6 @@ keywords: MOC, nexus, onboarding
 | [[4-1 Routes how the server answers]] | [[4-1 Practice]] |
 | [[4-2 The database and SQL]] | [[4-2 Practice]] |
 | [[4-3 Never trust what comes in]] | [[4-3 Practice]] |
+| [[5-1 Passwords we cannot read]] | [[5-1 Practice]] |
+| [[5-2 Staying signed in]] | [[5-2 Practice]] |
+| [[5-3 Limits, codes and attacks]] | [[5-3 Practice]] |
