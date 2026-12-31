@@ -27,3 +27,6 @@ keywords: MOC, nexus, onboarding
 | [[6-1 Everything is a widget]] | [[6-1 Practice]] |
 | [[6-2 State when things change]] | [[6-2 Practice]] |
 | [[6-3 The app talks to the server]] | [[6-3 Practice]] |
+| [[7-1 How a shop proves who it is]] | [[7-1 Practice]] |
+| [[7-2 All or nothing]] | [[7-2 Practice]] |
+| [[7-3 The receipt arrives by itself]] | [[7-3 Practice]] |
