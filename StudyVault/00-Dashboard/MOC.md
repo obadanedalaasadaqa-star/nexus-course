@@ -42,3 +42,6 @@ keywords: MOC, nexus, onboarding
 | [[11-1 How do you know it works]] | [[11-1 Practice]] |
 | [[11-2 Testing a server with fakes]] | [[11-2 Practice]] |
 | [[11-3 Testing the app, and a real bug]] | [[11-3 Practice]] |
+| [[12-1 Work together with Git]] | [[12-1 Practice]] |
+| [[12-2 From your laptop to the world]] | [[12-2 Practice]] |
+| [[12-3 Keep it healthy]] | [[12-3 Practice]] |
