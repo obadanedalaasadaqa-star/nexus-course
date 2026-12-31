@@ -24,3 +24,6 @@ keywords: MOC, nexus, onboarding
 | [[5-1 Passwords we cannot read]] | [[5-1 Practice]] |
 | [[5-2 Staying signed in]] | [[5-2 Practice]] |
 | [[5-3 Limits, codes and attacks]] | [[5-3 Practice]] |
+| [[6-1 Everything is a widget]] | [[6-1 Practice]] |
+| [[6-2 State when things change]] | [[6-2 Practice]] |
+| [[6-3 The app talks to the server]] | [[6-3 Practice]] |
