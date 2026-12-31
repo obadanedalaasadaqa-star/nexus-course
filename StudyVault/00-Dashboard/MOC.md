@@ -39,3 +39,6 @@ keywords: MOC, nexus, onboarding
 | [[10-1 A till in the browser]] | [[10-1 Practice]] |
 | [[10-2 Never trust the price, never sell twice]] | [[10-2 Practice]] |
 | [[10-3 Stock, rewards and refunds]] | [[10-3 Practice]] |
+| [[11-1 How do you know it works]] | [[11-1 Practice]] |
+| [[11-2 Testing a server with fakes]] | [[11-2 Practice]] |
+| [[11-3 Testing the app, and a real bug]] | [[11-3 Practice]] |
