@@ -45,3 +45,6 @@ keywords: MOC, nexus, onboarding
 | [[12-1 Work together with Git]] | [[12-1 Practice]] |
 | [[12-2 From your laptop to the world]] | [[12-2 Practice]] |
 | [[12-3 Keep it healthy]] | [[12-3 Practice]] |
+| [[13-1 Build a feature alone]] | [[13-1 Practice]] |
+| [[13-2 A demo that tells a story]] | [[13-2 Practice]] |
+| [[13-3 The mock discussion]] | [[13-3 Practice]] |

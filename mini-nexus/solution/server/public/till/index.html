@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini till</title>
+  <style>
+    body { font: 17px/1.5 system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #242649; background: #f1f1f1; }
+    button, input { font: inherit; padding: 10px 14px; border: 2px solid #242649; border-radius: 12px; background: #fff; }
+    button { cursor: pointer; } button:disabled { opacity: .5; }
+    #products { display: flex; flex-wrap: wrap; gap: 8px; }
+    label { display: block; margin: 16px 0; } input { width: 100%; box-sizing: border-box; }
+    #pay { background: #263b84; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1 id="store">Mini till</h1>
+  <form id="open"><label>Store key <input id="key" type="password" autocomplete="off" required></label><button>Open the till</button></form>
+  <section id="sell" hidden>
+    <div id="products"></div>
+    <ul id="bill"></ul>
+    <label>Customer serial (optional) <input id="serial" placeholder="NXS-1A2B3-C4D5E" autocomplete="off"></label>
+    <button id="pay" disabled>Pay</button>
+  </section>
+  <p id="message" role="status"></p>
+  <script src="till.js"></script>
+</body>
+</html>
