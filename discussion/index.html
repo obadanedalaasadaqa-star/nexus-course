@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nexus discussion</title>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/BricolageGrotesque-Variable.ttf);font-weight:200 800}
+@font-face{font-family:Instrument;src:url(fonts/InstrumentSans-Variable.ttf);font-weight:400 700}
+@font-face{font-family:DMMono;src:url(fonts/DMMono-Regular.ttf)}
+:root{--ink:#242649;--paper:#F1F1F1;--hero:#263B84;--sky:#B2D3EB;--soft:#CDDFEF;--mute:#5A5C7A;--line:#C9CBD6;--phone:430px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template:"main phone" 100% / minmax(0,1fr) var(--phone);background:var(--paper);color:var(--ink);font:17px/1.5 Instrument,system-ui,sans-serif;overflow:hidden}
+body.left{grid-template:"phone main" 100% / var(--phone) minmax(0,1fr)}
+body.nophone{grid-template:"main" 100% / minmax(0,1fr)}
+body.nophone #phone{display:none}
+/* The phone space. Nothing else is ever drawn here: pages, menus and zoomed diagrams all live inside #app. */
+#phone{grid-area:phone;border-left:1px dashed var(--line);display:grid;place-items:center;color:#8A8CA3;text-align:center;font-size:14px;padding:24px;user-select:none}
+body.left #phone{border-left:0;border-right:1px dashed var(--line)}
+#app{grid-area:main;position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+header{background:var(--hero);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 24px}
+header b{font:800 21px Bricolage;letter-spacing:-.02em;margin-right:6px}
+nav{display:flex;flex-wrap:wrap;gap:2px;flex:1}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+nav button{padding:9px 13px;border-radius:99px;font-weight:600;font-size:16px}
+nav button:hover{background:#ffffff1f}
+nav button[aria-current=page]{background:var(--sky);color:var(--ink)}
+.tools{display:flex;gap:2px;font-size:14px;align-items:center}
+.tools button{min-width:36px;height:36px;border-radius:9px;padding:0 9px}
+.tools button:hover{background:#ffffff1f}
+:focus-visible{outline:3px solid #65A7D3;outline-offset:2px}
+#page{flex:1;overflow:auto;padding:28px 28px 60px;min-height:0}
+.in{max-width:1080px;margin:auto}
+h1{font:800 38px/1.1 Bricolage;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+h2{font:700 24px/1.2 Bricolage;letter-spacing:-.01em;margin:38px 0 12px}
+h3{font:700 19px/1.3 Bricolage;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:20px;color:var(--mute)}
+.mono,code{font-family:DMMono,ui-monospace,monospace;font-size:.86em}
+.mute{color:var(--mute)}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.wide{overflow-x:auto}
+.stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin:26px 0;padding:18px 0;border-block:2px solid var(--ink)}
+.stats strong{display:block;font:800 40px/1.05 Bricolage;letter-spacing:-.03em}
+.pill{display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--ink);border-radius:99px;font-weight:600;font-size:15px;background:#fff}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;align-items:center}
+ol.demo{list-style:none;padding:0;margin:18px 0}
+.demo li{display:grid;grid-template-columns:48px 74px minmax(0,1fr);gap:4px 12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.demo li.done{opacity:.42}
+.demo .n{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);font-weight:700;background:#fff}
+.demo li.done .n{background:var(--ink);color:#fff}
+.where{font-weight:600;font-size:14px;color:var(--hero);padding-top:4px}
+.demo p{margin:3px 0 0}
+.say{border-inline-start:0;background:var(--soft);border-radius:9px;padding:9px 13px;margin-top:9px!important;display:inline-block}
+.dia{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:end;margin-bottom:12px}
+.step{display:flex;gap:8px}
+.frame{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:auto;height:calc(100vh - 300px);min-height:300px;cursor:zoom-in}
+.frame img{width:100%;height:100%;object-fit:contain;display:block;padding:8px}
+.frame.big{cursor:zoom-out}
+.frame.big img{width:190%;height:auto}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;list-style:none;display:flex;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--hero)}
+.m{min-width:62px;font-weight:700}
+.GET{color:#1D5C9C}.POST{color:#0D7060}.PATCH,.PUT{color:#8A5A00}.DELETE{color:#C93A1E}
+.api summary span:last-child{margin-inline-start:auto;font-size:14px;color:var(--mute);white-space:nowrap}
+.api code{overflow-wrap:anywhere}
+.body{padding:0 0 16px 74px}
+.qa summary{font:700 19px/1.35 Bricolage;display:block}
+.qa .body{padding:0 0 16px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:26px 20px}
+.shots.till{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.shots figure{margin:0}
+.shots button{padding:0;display:block;width:100%}
+.shots img{width:100%;border:2px solid var(--ink);border-radius:12px;display:block}
+figcaption{margin-top:8px;font-size:15px;line-height:1.4}
+figcaption code{display:block;overflow-wrap:anywhere;color:var(--mute);margin-top:3px}
+input[type=search]{font:inherit;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;width:min(100%,380px);color:var(--ink)}
+#zoom{position:absolute;inset:0;background:#242649f2;display:none;place-items:center;padding:20px;z-index:5}
+#zoom.on{display:grid}
+#zoom img{max-width:100%;max-height:calc(100vh - 100px);border-radius:12px}
+#zoom button{position:absolute;top:14px;inset-inline-end:14px;color:var(--ink);background:var(--sky);padding:9px 16px;border-radius:99px;font-weight:600}
+@media(max-width:820px){body,body.left{grid-template:"main" 100% / 1fr}#phone,.tools{display:none}.demo li{grid-template-columns:44px 1fr}.where{grid-column:2}.demo li>div{grid-column:2}.body{padding-inline-start:0}#page{padding:22px 18px 60px}h1{font-size:31px}.dia{grid-template-columns:1fr}}
+@media print{body{display:block;overflow:visible}#phone,header{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><b>Nexus</b><nav aria-label="Pages"></nav>
+    <div class="tools" role="group" aria-label="Phone space"><span>Phone space</span>
+      <button data-t="side" title="Move it to the other side (P)">⇄</button><button data-t="less" title="Narrower" aria-label="Narrower">−</button><button data-t="more" title="Wider" aria-label="Wider">+</button><button data-t="hide" title="Show or hide">Hide</button></div>
+  </header>
+  <main id="page" tabindex="-1"></main>
+  <div id="zoom" role="dialog" aria-label="Larger picture"><button>Close</button><img alt=""></div>
+</div>
+<aside id="phone" aria-label="Space for the phone"><div><strong>Space for the phone</strong><br>In Device Hub, open the simulator and press<br>“Switch to compact window”.<br>Then choose Window → Stay On Top<br>and drag the phone here.<br>Drag its corner to resize it.</div></aside>
+<script src="data.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mem={get(k,d){try{return JSON.parse(localStorage.getItem('nx.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('nx.'+k,JSON.stringify(v))}catch{}}};
+const table=(h,rows)=>`<div class="wide"><table><thead><tr>${h.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<strong>${esc(c)}</strong>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const pills=(name,list,cur)=>list.map(x=>`<button class="pill" data-${name}="${esc(x)}" aria-pressed="${x===cur}">${esc(x)}</button>`).join('');
+let done=new Set(mem.get('done',[])), dia=mem.get('dia',0), topic='All', find='';
+
+const pages={
+ Overview:()=>`<h1>Your receipt, on your phone, when you pay</h1>
+  <p class="lead">Nexus gives shoppers their receipts, spending and points in one app, and gives stores the till that sends them.</p>
+  <div class="stats">${D.stats.map(s=>`<div><strong>${s[0]}</strong>${esc(s[1])}</div>`).join('')}</div>
+  <h2>Four ideas</h2>${table(['Idea','What it means in the product'],D.pillars)}
+  <h2>What changed since GP1</h2>${table(D.growth[0],D.growth.slice(1))}
+  <h2>What we did not build or check</h2>${table(['Item','Why'],D.notBuilt)}`,
+ Demo:()=>`<h1>Live demo</h1><p class="lead">Tap a number when the step is done. Your place is kept when you change pages.</p>
+  <h2>Before you start</h2><ul>${D.before.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h2>Steps</h2><ol class="demo">${D.demo.map((s,i)=>`<li class="${done.has(i)?'done':''}"><button class="n" data-step="${i}" aria-pressed="${done.has(i)}" aria-label="Step ${i+1} done">${i+1}</button><span class="where">${s[1]}</span><div><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p><p class="say">${esc(s[3])}</p></div></li>`).join('')}</ol>
+  <button class="pill" data-reset>Start again</button>
+  <h2>If something goes wrong</h2>${table(['Problem','What to do'],D.backup)}`,
+ Diagrams:()=>{const d=D.diagrams[dia];return `<div class="row" style="margin-top:0">${D.diagrams.map((x,i)=>`<button class="pill" style="padding:5px 11px;font-size:14px" data-dia="${i}" aria-pressed="${i===dia}" title="${esc(x[1])}">${i<10?i+1:'GP1-'+'ABCDEFG'[i-10]}</button>`).join('')}</div>
+  <div class="dia"><div><h1 style="font-size:29px">${esc(d[1])}</h1><p style="margin:0"><strong>${esc(d[3])}</strong> ${esc(d[4])}</p></div><div class="step"><button class="pill" data-go="-1">Back</button><button class="pill" data-go="1">Next</button></div></div>
+  <div class="frame" tabindex="0" role="button" aria-label="Make the diagram larger or smaller"><img src="img/${d[0]}.${d[5]?(d[0]==='02-class'?'png':'jpg'):'png'}" alt="${esc(d[2]+': '+d[1])}"></div>`},
+ API:()=>`<h1>API</h1><p class="lead">${D.api.reduce((n,g)=>n+g[2].length,0)} endpoints. Search, or open one to see what it needs.</p>
+  <div class="row"><input type="search" placeholder="Search: refund, owner, login" aria-label="Search the API" value="${esc(find)}"></div><div id="list">${apiList()}</div>`,
+ Screens:()=>`<h1>Screens and where they live</h1><p>Pictures from 29 December 2026 with made-up data. The AI sentences in them are sample text. Tap one to make it larger.</p>
+  ${[['phone','Phone app','flutter_app/lib'],['till','Nexus POS','backend/pos/src']].map(([k,t,p])=>`<h2>${t} <code class="mute">${p}</code></h2><div class="shots ${k}">${D.screens.filter(s=>s[2]===k).map(s=>`<figure><button data-img="img/${s[0]}.jpg" data-alt="${esc(s[1])}"><img loading="lazy" src="img/${s[0]}.jpg" alt="${esc(s[1])}"></button><figcaption><strong>${esc(s[1])}</strong><br>${esc(s[4])}<code>${esc(s[3].replace(p+'/',''))}</code></figcaption></figure>`).join('')}</div>`).join('')}`,
+ Tests:()=>`<h1>3,147 tests, all passed</h1><p class="lead">Full run on 29 December 2026, on a local computer with a separate database.</p>
+  ${table(['Part','Command','Tool','Files','Result'],D.tests)}
+  <h2>Tests worth showing</h2><p>Most of them check that something is refused.</p>${table(['Situation','Test file','Expected'],D.testCases)}
+  <h2>Run one live</h2><p>In <code>nexus_project_v1/flutter_app</code>. It needs no server and no internet.</p><p><code>flutter test test/rtl_layout_test.dart</code></p>
+  <h2>What was not tested</h2><p>${esc(D.notBuilt.at(-1)[1])}</p>`,
+ Questions:()=>{const t=['All',...new Set(D.qa.map(q=>q[0]))];const q=D.qa.filter(x=>topic==='All'||x[0]===topic);return `<h1>Questions they may ask</h1><p class="lead">Say your own answer first, then open the question.</p>
+  <div class="row">${pills('topic',t,topic)}<button class="pill" data-random style="background:var(--sky)">Ask me one</button></div>
+  <div class="qa">${q.map(x=>`<details><summary>${esc(x[1])}</summary><div class="body"><p>${esc(x[2])}</p>${x[3]?`<p class="mute"><code>${esc(x[3])}</code></p>`:''}</div></details>`).join('')}</div>`}
+};
+function apiList(){const f=find.trim().toLowerCase();const h=D.api.map(([n,file,eps])=>{const e=eps.filter(x=>!f||(n+' '+x.join(' ')).toLowerCase().includes(f));return e.length?`<h2>${esc(n)} <code class="mute">${esc(file)}</code></h2><div class="api">${e.map(x=>`<details><summary><span class="mono m ${x[0]}">${x[0]}</span><code>${esc(x[1])}</code><span>${esc(x[2])}</span></summary><div class="body"><p>${esc(x[3])}</p><p>Needs: <code>${esc(x[4])}</code></p>${x[5]?`<p>${esc(x[5])}</p>`:''}</div></details>`).join('')}</div>`:''}).join('');return h||'<p>Nothing found. Try another word.</p>'}
+
+const names=Object.keys(pages), scroll={}; let cur;
+function show(n){ if(!pages[n])n=names[0]; if(cur)scroll[cur]=$('#page').scrollTop; cur=n; unzoom();
+  $('#page').innerHTML=`<div class="in">${pages[n]()}</div>`; $('#page').scrollTop=scroll[n]||0;
+  $('nav').innerHTML=names.map(x=>`<button data-page="${x}" ${x===n?'aria-current="page"':''}>${x}</button>`).join(''); document.title=n+' · Nexus discussion'; }
+const go=n=>{ if(location.hash.slice(1)===n)show(n); else location.hash=n };
+const redraw=()=>show(cur);
+const setDia=i=>{dia=(i+D.diagrams.length)%D.diagrams.length;mem.set('dia',dia);redraw()};
+const unzoom=()=>$('#zoom').classList.remove('on');
+const ph=mem.get('phone',{side:'right',w:430,on:true});
+function phone(){document.body.classList.toggle('left',ph.side==='left');document.body.classList.toggle('nophone',!ph.on);document.documentElement.style.setProperty('--phone',ph.w+'px');$('[data-t=hide]').textContent=ph.on?'Hide':'Show';mem.set('phone',ph)}
+const tool={side(){ph.side=ph.side==='left'?'right':'left';ph.on=true},less(){ph.w=Math.max(280,ph.w-20)},more(){ph.w=Math.min(640,ph.w+20)},hide(){ph.on=!ph.on}};
+document.addEventListener('click',e=>{const b=e.target.closest('button,.frame');if(!b)return;const d=b.dataset;
+  if(d.page)go(d.page);
+  else if(d.t){tool[d.t]();phone()}
+  else if(d.step){const i=+d.step;done.has(i)?done.delete(i):done.add(i);mem.set('done',[...done]);redraw()}
+  else if('reset' in d){done.clear();mem.set('done',[]);redraw()}
+  else if(d.dia)setDia(+d.dia); else if(d.go)setDia(dia+ +d.go);
+  else if(d.topic){topic=d.topic;redraw()}
+  else if('random' in d){const a=[...document.querySelectorAll('.qa details')];a.forEach(x=>x.open=false);const x=a[Math.floor(Math.random()*a.length)];x.scrollIntoView({block:'center'});$('summary',x).focus()}
+  else if(d.img){const i=$('#zoom img');i.src=d.img;i.alt=d.alt;$('#zoom').classList.add('on');$('#zoom button').focus()}
+  else if(b.classList.contains('frame'))b.classList.toggle('big');
+  else if(b.closest('#zoom'))unzoom();});
+$('#zoom').addEventListener('click',e=>{if(e.target.id==='zoom')unzoom()});
+document.addEventListener('input',e=>{if(e.target.type==='search'){find=e.target.value;$('#list').innerHTML=apiList()}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Escape')unzoom(); else if(names[e.key-1])go(names[e.key-1]);
+  else if(e.key.toLowerCase()==='p'){tool.side();phone()}
+  else if(cur==='Diagrams'&&e.key==='ArrowRight')setDia(dia+1); else if(cur==='Diagrams'&&e.key==='ArrowLeft')setDia(dia-1);
+  else if(e.key==='Enter'&&e.target.matches('.frame'))e.target.click()});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+phone(); show(location.hash.slice(1));
+</script>
+</body>
+</html>
