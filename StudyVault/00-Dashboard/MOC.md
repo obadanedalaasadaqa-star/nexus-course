@@ -30,3 +30,6 @@ keywords: MOC, nexus, onboarding
 | [[7-1 How a shop proves who it is]] | [[7-1 Practice]] |
 | [[7-2 All or nothing]] | [[7-2 Practice]] |
 | [[7-3 The receipt arrives by itself]] | [[7-3 Practice]] |
+| [[8-1 Let the database add it up]] | [[8-1 Practice]] |
+| [[8-2 Trends numbers people understand]] | [[8-2 Practice]] |
+| [[8-3 Budgets that warn you once]] | [[8-3 Practice]] |
